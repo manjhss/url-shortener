@@ -1,7 +1,6 @@
 import uvicorn
 
-from src.config.logger import logger
-from src.config.settings import settings
+from src.config import logger, settings
 
 
 def server():
