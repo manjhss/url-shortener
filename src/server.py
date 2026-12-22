@@ -10,6 +10,7 @@ def server():
         host=settings.host,
         port=settings.port,
     )
+    logger.info(f"stopping server on {settings.host}:{settings.port}")
 
 
 if __name__ == "__main__":
