@@ -1,7 +1,7 @@
 import psycopg
 
-from src.config.logger import logger
-from src.config.settings import settings
+from .logger import logger
+from .settings import settings
 
 
 async def get_connection():
