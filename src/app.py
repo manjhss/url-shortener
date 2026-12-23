@@ -4,6 +4,7 @@ import psycopg
 from fastapi import FastAPI
 
 from src.config import check_db_connection, logger
+from src.features import health_router
 
 
 @asynccontextmanager
@@ -27,3 +28,5 @@ app = FastAPI(
     description="a URL shortening service",
     lifespan=lifespan,
 )
+
+app.include_router(health_router)
