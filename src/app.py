@@ -4,7 +4,7 @@ import psycopg
 from fastapi import FastAPI
 
 from src.config import check_db_connection, logger
-from src.features import health_router
+from src.features import health_router, urls_router
 
 
 @asynccontextmanager
@@ -30,3 +30,4 @@ app = FastAPI(
 )
 
 app.include_router(health_router)
+app.include_router(urls_router)
