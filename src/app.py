@@ -1,7 +1,7 @@
 from contextlib import asynccontextmanager
 
-import psycopg
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from src.config import check_db_connection, logger
 from src.features import health_router, urls_router
@@ -10,12 +10,8 @@ from src.features import health_router, urls_router
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup
-    try:
-        await check_db_connection()
-        logger.info("Application started")
-    except psycopg.Error as e:
-        logger.exception("Database connection failed")
-        raise RuntimeError("Database connection failed") from e
+    await check_db_connection()
+    logger.info("Application started")
 
     yield
 
@@ -27,6 +23,14 @@ app = FastAPI(
     title="url-shortener",
     description="a URL shortening service",
     lifespan=lifespan,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 app.include_router(health_router)

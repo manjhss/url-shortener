@@ -3,7 +3,7 @@ import sys
 
 import uvicorn
 
-from src.config import logger, settings
+from src.config import get_settings, logger
 
 
 def loop_factory() -> asyncio.AbstractEventLoop:
@@ -13,6 +13,8 @@ def loop_factory() -> asyncio.AbstractEventLoop:
 
 
 def server() -> None:
+    settings = get_settings()
+
     logger.info(f"Starting server on {settings.host}:{settings.port}")
 
     try:
